@@ -1,0 +1,251 @@
+/* Agents: what they may read on one side; sharing, connecting and activity beside it */
+.columns.single > .agents-page {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+.agent-access,
+.agents-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+}
+.agent-access {
+  gap: 4px;
+  padding: 8px 20px 24px;
+  border-right: 1px solid var(--line);
+}
+.agent-access > *,
+.agents-body > *,
+.agents-connect > * {
+  flex: none;
+}
+.agent-access h2 {
+  margin: 16px 0 0;
+}
+.agent-access p {
+  margin: 0 0 4px;
+}
+.agent-access .setting {
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 10px 0;
+}
+.agent-access .setting > div:first-child {
+  flex: 1;
+}
+.agent-access .hint {
+  margin-top: 12px;
+}
+.agents-body {
+  gap: 16px;
+  padding: 0 24px 40px;
+}
+.agents-body > p {
+  margin: 0;
+}
+.agents-body .tool-intro {
+  width: min(760px, 100%);
+}
+.share-filter {
+  width: min(360px, 100%);
+}
+.share-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(760px, 100%);
+}
+.share-groups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.share-head,
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.share-head {
+  height: 32px;
+}
+.share-head small {
+  color: var(--muted);
+}
+.share-row {
+  height: 44px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.share-row:hover {
+  background: var(--hover);
+}
+.share-row.focused {
+  background: var(--selected);
+}
+.share-row strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.share-row small {
+  margin-left: auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+.agents-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(680px, 100%);
+}
+.agents-connect p {
+  margin: 0;
+}
+.share-first {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calls {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.calls th,
+.calls td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.calls th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.calls td:last-child {
+  white-space: nowrap;
+}
+.steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-left: 40px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--selected);
+  font-size: 12px;
+  font-weight: 600;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 26px;
+  bottom: -20px;
+  width: 1px;
+  background: var(--line);
+}
+.steps select {
+  min-width: 240px;
+}
+.steps .segmented {
+  flex-wrap: wrap;
+}
+.code-block {
+  align-self: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+}
+.code-block > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.snippet {
+  margin: 0;
+  padding: 12px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font-size: 12px;
+}
+@media (max-width: 1040px) {
+  .columns.single > .agents-page {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+  .agent-access {
+    padding-inline: 12px;
+  }
+  .agents-body {
+    padding-inline: 16px;
+  }
+}
+/* Only reached when zoomed in on the smallest window. */
+@media (max-width: 800px) {
+  .columns.single > .agents-page {
+    display: block;
+    overflow-y: auto;
+  }
+  .agent-access,
+  .agents-body {
+    overflow: visible;
+  }
+  .agent-access {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-height: 700px) {
+  .agent-access .setting {
+    padding: 4px 0;
+  }
+  .agent-access h2 {
+    margin-top: 8px;
+  }
+}

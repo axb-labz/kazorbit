@@ -1,0 +1,37 @@
+/* Questions list folders and commands on their own lines. */
+.dialog-body {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+/* Icons keep their size beside long names. */
+svg.lucide {
+  flex-shrink: 0;
+}
+.tool-intro select {
+  max-width: 100%;
+  min-width: 0;
+}
+.tool-intro .actions {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* Shown when a screen fails to draw. */
+.crash {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.crash main {
+  margin: auto;
+  max-width: 480px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.crash code {
+  overflow-wrap: anywhere;
+}

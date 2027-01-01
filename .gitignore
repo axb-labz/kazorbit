@@ -1,0 +1,20 @@
+# Rust and frontend build output
+/target/
+/dist/
+/node_modules/
+/gen/
+*.tsbuildinfo
+/vite.config.js
+/vite.config.d.ts
+
+# Local application state and secrets
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/

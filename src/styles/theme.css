@@ -1,0 +1,211 @@
+/* Plum-tinted dark theme taken from the design mockup. */
+:root {
+  --bg: #120f17;
+  --bar: #131017;
+  --raised: #1d1922;
+  --hover: #221d28;
+  --line: #2d2933;
+  --line-strong: #46404d;
+  --text: #f1edf2;
+  --soft: #c9c3cd;
+  --muted: #958e9c;
+  --accent: #774766;
+  --accent-hover: #875276;
+  --accent-line: #9a6488;
+  --selected: #5a374d;
+  --rail-active: #4a2f42;
+  --logo: #f5eee5;
+  --good: #7ee35a;
+  --warn: #e5b45a;
+  --bad: #f07178;
+  --busy: #8ec8f0;
+  --link: #8ecdee;
+  font-family: "Noto Sans Variable", "Noto Sans", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #faf8fa;
+  --bar: #f3eff3;
+  --raised: #ffffff;
+  --hover: #efe9ee;
+  --line: #e2dce2;
+  --line-strong: #c9c0c9;
+  --text: #201a22;
+  --soft: #473f4a;
+  --muted: #6c636f;
+  --selected: #ecdbe6;
+  --rail-active: #e8d3e0;
+  --logo: #3a2434;
+  --good: #2c7a14;
+  --warn: #875a00;
+  --bad: #b3261e;
+  --busy: #15679c;
+  --link: #15679c;
+  color-scheme: light;
+}
+
+/* Accent choices */
+:root[data-accent="blue"] {
+  --accent: #2f5f8f;
+  --accent-hover: #386d9f;
+  --accent-line: #5b8fbe;
+  --selected: #2b4a6d;
+  --rail-active: #233c59;
+}
+:root[data-theme="light"][data-accent="blue"] {
+  --selected: #d8e6f3;
+  --rail-active: #cfe0f0;
+}
+:root[data-accent="green"] {
+  --accent: #3c6842;
+  --accent-hover: #47794e;
+  --accent-line: #68986e;
+  --selected: #2f4e35;
+  --rail-active: #27402c;
+}
+:root[data-theme="light"][data-accent="green"] {
+  --selected: #dbeadd;
+  --rail-active: #d1e4d3;
+}
+:root[data-accent="amber"] {
+  --accent: #86561c;
+  --accent-hover: #996422;
+  --accent-line: #b98742;
+  --selected: #5c3e19;
+  --rail-active: #4b3315;
+}
+:root[data-theme="light"][data-accent="amber"] {
+  --selected: #f3e3c9;
+  --rail-active: #eedab8;
+}
+:root[data-accent="graphite"] {
+  --accent: #56505e;
+  --accent-hover: #645d6d;
+  --accent-line: #878091;
+  --selected: #3f3a47;
+  --rail-active: #35313c;
+}
+:root[data-theme="light"][data-accent="graphite"] {
+  --selected: #e5e1e8;
+  --rail-active: #dcd8e0;
+}
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+.swatches button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #774766;
+}
+.swatches button[aria-checked="true"] {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--text);
+}
+.swatches button[data-accent="blue"] {
+  background: #2f5f8f;
+}
+.swatches button[data-accent="green"] {
+  background: #3c6842;
+}
+.swatches button[data-accent="amber"] {
+  background: #86561c;
+}
+.swatches button[data-accent="graphite"] {
+  background: #56505e;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+h2,
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  min-width: 0;
+}
+input,
+select {
+  height: 36px;
+}
+textarea {
+  padding: 8px 12px;
+  width: 100%;
+  resize: vertical;
+}
+input[type="checkbox"] {
+  height: auto;
+  accent-color: var(--accent);
+}
+kbd,
+code,
+.mono,
+pre {
+  font-family: "Noto Sans Mono Variable", "Noto Sans Mono", ui-monospace, monospace;
+  font-size: 0.93em;
+}
+.muted {
+  color: var(--muted);
+}

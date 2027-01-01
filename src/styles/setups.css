@@ -1,0 +1,244 @@
+/* Segmented choice and switch */
+.segmented {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bar);
+}
+.segmented button {
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: 6px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.segmented button[aria-checked="true"] {
+  background: var(--selected);
+  color: var(--text);
+}
+.switch {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+}
+.switch span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--muted);
+}
+.switch[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent-line);
+}
+.switch[aria-checked="true"] span {
+  background: #fff;
+  transform: translateX(16px);
+}
+
+/* Detected setups */
+.setup {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--soft);
+  font-size: 13px;
+}
+.setup.recommended {
+  border-color: var(--accent-line);
+}
+.setup header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.setup h3 {
+  color: var(--text);
+  margin-right: auto;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--selected);
+  color: var(--text);
+  font-size: 12px;
+}
+.commands {
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bar);
+  color: var(--text);
+}
+.commands code {
+  overflow-wrap: anywhere;
+}
+.commands small {
+  display: block;
+  color: var(--muted);
+}
+.notes {
+  display: grid;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+}
+.found {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.found svg {
+  flex: none;
+}
+.services-empty .setup {
+  justify-self: stretch;
+  background: none;
+}
+.services-empty .button {
+  justify-self: start;
+}
+
+/* Profile editor */
+.modal[data-flush] .modal-body {
+  flex: 1;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.modal[data-flush] .modal-body > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.modal[data-flush]:has(.editor) {
+  width: min(880px, 100%);
+  height: min(720px, 100%);
+}
+.modal[data-flush]:has(.panes) {
+  height: min(520px, 100%);
+}
+@media (max-width: 1040px) {
+  /* The services panel, with the detected setup, is below the fold here. */
+  .button.setup-entry {
+    background: var(--accent);
+    border-color: var(--accent-line);
+    color: #fff;
+  }
+}
+.modal-body form.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+.editor-name {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.editor-name input {
+  flex: 1;
+}
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+}
+.editor-body > aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+}
+.editor-body > aside ul {
+  display: grid;
+  gap: 2px;
+}
+.editor-body > aside .button {
+  width: 100%;
+  justify-content: center;
+  min-height: 32px;
+}
+.editor-item {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.editor-item:hover {
+  background: var(--hover);
+}
+.editor-item.active {
+  background: var(--selected);
+}
+.editor-item strong,
+.editor-item code {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-item strong {
+  font-weight: 600;
+}
+.editor-item code {
+  color: var(--soft);
+  font-size: 12px;
+}
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+.editor-form > * {
+  flex: none;
+}
+.field small,
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+.hint {
+  margin-top: -8px;
+}
+.editor-form details[open] {
+  display: grid;
+  gap: 12px;
+}
+.editor-form > .text-button {
+  align-self: flex-start;
+}
+.editor > .notice {
+  margin: 0 20px;
+}
+.editor > footer {
+  padding: 12px 20px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}

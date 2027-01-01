@@ -1,0 +1,2 @@
+# The same line endings everywhere, so checks read identical files.
+* text=auto eol=lf

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Kazorbit",
+  "version": "0.1.0",
+  "identifier": "com.abubunamay.kazorbit",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Kazorbit",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 920,
+        "minHeight": 620,
+        "resizable": true,
+        "decorations": false,
+        "backgroundColor": "#120f17"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "appimage"],
+    "category": "DeveloperTool",
+    "shortDescription": "Local-first desktop library for your software projects",
+    "longDescription": "Find your projects, start their dev services, check their health and back them up, all on your own computer.",
+    "publisher": "AXB LABZ",
+    "homepage": "https://github.com/axb-labz/kazorbit",
+    "copyright": "Copyright (C) 2026 AXB LABZ",
+    "license": "AGPL-3.0-only",
+    "licenseFile": "LICENSE",
+    "linux": {
+      "deb": {
+        "depends": ["git", "xdg-utils"],
+        "files": {
+          "/usr/share/doc/kazorbit/copyright": "LICENSE",
+          "/usr/share/doc/kazorbit/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+        }
+      },
+      "rpm": {
+        "depends": ["git", "xdg-utils"],
+        "files": {
+          "/usr/share/licenses/kazorbit/LICENSE": "LICENSE",
+          "/usr/share/licenses/kazorbit/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/share/licenses/kazorbit/LICENSE": "LICENSE",
+          "/usr/share/licenses/kazorbit/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+        }
+      }
+    },
+    "icon": [
+      "icons/128x128@2x.png",
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/512x512.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

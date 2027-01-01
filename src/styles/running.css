@@ -1,0 +1,186 @@
+/* Running: the projects on one side, the chosen one's services and output beside them */
+.columns.single {
+  grid-template-rows: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+}
+.columns.single > .running {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.columns.single > .empty {
+  grid-column: 1 / -1;
+}
+.columns.single > .toolkit {
+  grid-column: 1 / -1;
+  overflow: hidden;
+}
+.running > aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+}
+.run-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 48px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.run-total b {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.run-list {
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+.run-list h3 {
+  padding: 10px 8px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.run-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+.run-item:hover {
+  background: var(--hover);
+}
+.run-item.selected {
+  background: var(--selected);
+}
+.run-item > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.run-item strong,
+.run-item small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.run-item small {
+  color: var(--soft);
+  font-weight: 400;
+}
+.run-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.run-detail > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: none;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.run-detail h2 {
+  font-size: 18px;
+}
+.run-detail .actions {
+  gap: 8px;
+}
+.run-services {
+  flex: none;
+  max-height: 38%;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.run-services li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  border-radius: 8px;
+}
+.run-services li.selected {
+  background: var(--raised);
+}
+.run-service-name {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 64px minmax(72px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  text-align: left;
+}
+.run-service-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.run-service-name span:not(.dot) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.run-service-name em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 13px;
+}
+.run-output {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 20px 16px;
+}
+.run-output-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.run-output-head h3 {
+  flex: 1;
+}
+.run-message {
+  font-size: 13px;
+}
+.run-output .log {
+  flex: 1;
+  min-height: 80px;
+  max-height: none;
+}
+@media (max-width: 1040px) {
+  .columns.single {
+    overflow: hidden;
+  }
+  .columns.single > * {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .columns.single > .running,
+  .columns.single > .settings {
+    overflow: hidden;
+  }
+  .columns.single > .running {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}

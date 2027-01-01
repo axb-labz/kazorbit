@@ -1,0 +1,108 @@
+/* Text shown in full before it leaves the app */
+.report {
+  margin: 0;
+  padding: 12px;
+  max-height: 46vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font-size: 12px;
+}
+
+/* Needs attention: a card for each project with something to look at */
+.attention .empty {
+  flex: 1;
+}
+.attention-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.attention-list > li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.attention-project {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.attention-project:hover {
+  background: var(--hover);
+}
+.attention-project strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.attention-project > span:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.attention-list .findings {
+  padding: 4px 8px 8px 14px;
+}
+.findings li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+}
+.findings li > :first-child {
+  flex: none;
+  margin-top: 6px;
+}
+.findings li > div {
+  flex: 1;
+  min-width: 0;
+}
+.findings li > button {
+  flex: none;
+}
+.findings strong {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.findings div span {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.findings .dismissed > div {
+  opacity: 0.55;
+}
+.tab-count {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--selected);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
